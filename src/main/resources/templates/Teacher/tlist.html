@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Teachers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            color: #333;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        caption {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1f2937;
+            padding: 20px 0 15px 10px;
+            text-align: left;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background-color: #f3f4f6;
+            color: #374151;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13.5px;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        td:first-child {
+            font-weight: 600;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <div th:replace="fragments/sidebar :: sidebar"></div>
+
+    <div class="content">
+        <div class="table-container">
+            <table>
+                <caption>All Teacher List</caption>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Designation</th>
+                    <th>Qualification</th>
+                    <th>Experience</th>
+                    <th>Salary</th>
+                    <th>Gender</th>
+                    <th>Address</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="teacher : ${teachers}">
+                    <td th:text="${teacher.name}"></td>
+                    <td th:text="${teacher.email}"></td>
+                    <td th:text="${teacher.mobile}"></td>
+                    <td th:text="${teacher.designation}"></td>
+                    <td th:text="${teacher.qualification}"></td>
+                    <td th:text="${teacher.experience}"></td>
+                    <td th:text="${teacher.salary}"></td>
+                    <td th:text="${teacher.gender}"></td>
+                    <td th:text="${teacher.address}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

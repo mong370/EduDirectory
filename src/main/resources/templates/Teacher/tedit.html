@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .field input[type="text"],
+        .field input[type="number"],
+        .field input[type="email"],
+        .field input[type="password"],
+        .field select,
+        .field textarea {
+            height: 36px;
+            padding: 0 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #f9fafb;
+            color: #111827;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            width: 100%;
+            transition: 0.15s;
+            box-sizing: border-box;
+        }
+
+        .field textarea {
+            height: auto;
+            padding: 8px 10px;
+            resize: vertical;
+        }
+
+        .field input[type="text"]:focus,
+        .field input[type="number"]:focus,
+        .field input[type="email"]:focus,
+        .field input[type="password"]:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #378ADD;
+            box-shadow: 0 0 0 3px rgba(55, 138, 221, 0.15);
+            background: #ffffff;
+        }
+
+        .gender-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .gender-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 400;
+            color: #111827;
+            cursor: pointer;
+        }
+
+        .gender-group input[type="radio"] {
+            accent-color: #378ADD;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .form-divider {
+            grid-column: 1 / -1;
+            height: 1px;
+            background: #e5e7eb;
+            margin: 4px 0;
+        }
+
+        .section-label {
+            grid-column: 1 / -1;
+            font-size: 11px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin: 0;
+        }
+
+        .submit-row {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-save {
+            padding: 0 22px;
+            height: 36px;
+            border: none;
+            border-radius: 8px;
+            background: #378ADD;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .btn-save:hover {
+            background: #185FA5;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-wrap {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <div th:replace="fragments/sidebar :: sidebar"></div>
+    <div class="content">
+        <div class="form-wrap">
+            <div class="form-header">
+                <div>
+                    <h2>Add teacher</h2>
+                    <p>Fill in the details to register a new teacher</p>
+                </div>
+            </div>
+            <form th:action="@{/tsave}" th:object="${teacher}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="form-grid">
+
+                    <p class="section-label">Personal info</p>
+
+                    <div class="field"> <label>Full name</label>      <input type="text"   th:field="*{name}"          placeholder="Full name"> </div>
+                    <div class="field"> <label>Email</label>           <input type="text"   th:field="*{email}"         placeholder="Email"> </div>
+                    <div class="field"> <label>Mobile</label>          <input type="number" th:field="*{mobile}"        placeholder="Mobile number"> </div>
+                    <div class="field"> <label>Address</label>         <input type="text"   th:field="*{address}"       placeholder="Address"> </div>
+
+                    <div class="form-divider"></div>
+                    <p class="section-label">Professional info</p>
+
+                    <div class="field"> <label>Designation</label>    <input type="text"   th:field="*{designation}"   placeholder="Designation"> </div>
+                    <div class="field"> <label>Qualification</label>  <input type="text"   th:field="*{qualification}" placeholder="Qualification"> </div>
+                    <div class="field"> <label>Experience</label>     <input type="text"   th:field="*{experience}"    placeholder="Experience"> </div>
+                    <div class="field"> <label>Salary</label>         <input type="number" th:field="*{salary}"        placeholder="Salary"> </div>
+
+                    <div class="form-divider"></div>
+
+                    <div class="field full">
+                        <label>Gender</label>
+                        <div class="gender-group">
+                            <label><input type="radio" th:field="*{gender}" value="male">   Male</label>
+                            <label><input type="radio" th:field="*{gender}" value="female"> Female</label>
+                        </div>
+                    </div>
+
+                    <div class="submit-row">
+                        <input type="submit" class="btn-save" value="Save teacher">
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

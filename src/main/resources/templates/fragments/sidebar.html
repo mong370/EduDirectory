@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebar" class="sidebar" style="margin-top: 13px; margin-left: 13px;">
+    <h3>
+        <img src="https://files.quantummethod.org.bd/resize/30/-/media/image/static_content/homepage_menu_logo_20240624.png">
+        School
+    </h3>
+    <button id="teacherBtn"
+            style="width:100%; display:flex; justify-content:space-between; align-items:center;
+                   padding:10px; background-color:#4682B4;
+                   color:white; border-radius:5px; border:none; cursor:pointer; font-size:18px;">
+        Teacher <span id="teacherArrow" style="transition: transform 0.3s;">▼</span>
+    </button>
+    <div id="myDIV" style="display:none;">
+        <ul type="none">
+            <li><a th:href="@{/tadd}">Add</a></li>
+            <li><a th:href="@{/tlist}">List</a></li>
+            <li><a th:href="@{/tupdate}">Update</a></li>
+        </ul>
+    </div>
+    <br>
+    <button id="studentBtn"
+            style="width:100%; display:flex; justify-content:space-between; align-items:center;
+                   padding:10px; background-color:#4682B4;
+                   color:white; border-radius:5px; border:none; cursor:pointer; font-size:18px;">
+        Student <span id="studentArrow" style="transition: transform 0.3s;">▼</span>
+    </button>
+    <div id="myDIV2" style="display:none;">
+        <ul type="none">
+            <li><a th:href="@{/sadd}">Add</a></li>
+            <li><a th:href="@{/slist}">List</a></li>
+            <li><a th:href="@{/supdate}">Update</a></li>
+        </ul>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // ── Teacher ──
+            var teacherBtn   = document.getElementById("teacherBtn");
+            var teacherDiv   = document.getElementById("myDIV");
+            var teacherArrow = document.getElementById("teacherArrow");
+
+            if (localStorage.getItem("teacherMenu") === "open") {
+                teacherDiv.style.display = "block";
+                teacherArrow.style.transform = "rotate(180deg)";
+            }
+
+            teacherBtn.addEventListener("click", function () {
+                if (teacherDiv.style.display === "none") {
+                    teacherDiv.style.display = "block";
+                    teacherArrow.style.transform = "rotate(180deg)";
+                    localStorage.setItem("teacherMenu", "open");
+                } else {
+                    teacherDiv.style.display = "none";
+                    teacherArrow.style.transform = "rotate(0deg)";
+                    localStorage.setItem("teacherMenu", "closed");
+                }
+            });
+
+            // ── Student ──
+            var studentBtn   = document.getElementById("studentBtn");
+            var studentDiv   = document.getElementById("myDIV2");
+            var studentArrow = document.getElementById("studentArrow");
+
+            if (localStorage.getItem("studentMenu") === "open") {
+                studentDiv.style.display = "block";
+                studentArrow.style.transform = "rotate(180deg)";
+            }
+
+            studentBtn.addEventListener("click", function () {
+                if (studentDiv.style.display === "none") {
+                    studentDiv.style.display = "block";
+                    studentArrow.style.transform = "rotate(180deg)";
+                    localStorage.setItem("studentMenu", "open");
+                } else {
+                    studentDiv.style.display = "none";
+                    studentArrow.style.transform = "rotate(0deg)";
+                    localStorage.setItem("studentMenu", "closed");
+                }
+            });
+
+        });
+    </script>
+</div>
+</body>
+</html>
